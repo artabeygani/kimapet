@@ -1,0 +1,338 @@
+/* ==========================================================
+   KIMA PET — HOME PAGE THEME  (v2)
+========================================================== */
+
+:root {
+    --kp-navy: #0B1A3A;
+    --kp-navy-light: #1C2C54;
+    --kp-orange: #FF6A1A;
+    --kp-orange-hover: #E55A0E;
+    --kp-blue-bg: #F0F4FC;
+    --kp-text: #2A3348;
+    --kp-muted: #7B8291;
+    --kp-border: #E2E7F0;
+}
+
+/* ==========================================================
+   PRODUCT SECTION BANNERS — New Kima Pet Style
+========================================================== */
+.kp-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 32px 0 20px;
+    padding: 22px 26px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--kp-navy) 0%, var(--kp-navy-light) 100%);
+    color: #FFFFFF;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(11, 26, 58, 0.15);
+}
+
+/* الگوی نقطه‌ای/مدادی پس‌زمینه */
+.kp-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+    background-size: 18px 18px;
+    pointer-events: none;
+}
+
+/* هاله نارنجی در گوشه */
+.kp-banner::after {
+    content: "";
+    position: absolute;
+    top: -50px;
+    left: -50px;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 106, 26, 0.35) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.kp-banner-text {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.kp-banner-text strong {
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.5;
+    letter-spacing: -0.2px;
+}
+
+.kp-banner-text p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.kp-banner-icon {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    display: grid;
+    place-items: center;
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.kp-banner-icon svg {
+    width: 26px;
+    height: 26px;
+    stroke: var(--kp-orange);
+    stroke-width: 2;
+    fill: none;
+}
+
+/* ==========================================================
+   CATEGORY CARDS
+========================================================== */
+.cat-card {
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.cat-card:hover {
+    border-color: var(--kp-orange);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(11, 26, 58, 0.06);
+}
+
+/* ==========================================================
+   PRODUCT CARD (.c) — clickable everywhere
+========================================================== */
+.c {
+    position: relative;
+    background: #FFFFFF;
+    border-radius: 16px;
+    border: 1px solid var(--kp-border);
+    transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.c:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(11, 26, 58, 0.08);
+    border-color: #D3D9E4;
+}
+
+/* لینک نامرئی که کل کارت را کلیک‌پذیر می‌کند (به‌جز دکمه) */
+.c .card-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    text-decoration: none;
+}
+
+.c .im {
+    position: relative;
+    border-radius: 16px 16px 0 0;
+    overflow: hidden;
+    background: #F9FAFC;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.c .im img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+    transition: transform .3s ease;
+}
+
+.c:hover .im img {
+    transform: scale(1.05);
+}
+
+.c .image-discount {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 2;
+    background: var(--kp-orange);
+    color: #FFFFFF;
+    font-weight: 900;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(255, 106, 26, 0.35);
+}
+
+.c .bd {
+    position: relative;
+    padding: 12px 14px 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.c .bd h3 {
+    color: var(--kp-navy);
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.7;
+    margin: 0 0 6px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    transition: color .2s ease;
+}
+
+.c:hover .bd h3 {
+    color: var(--kp-orange);
+}
+
+.c .bd .m {
+    color: var(--kp-muted);
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.c .pr {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.c .price-box {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 36px;
+    justify-content: flex-end;
+}
+
+.c .old-price {
+    text-decoration: line-through;
+    color: #A1A7B3;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.c .new-price {
+    color: var(--kp-navy);
+    font-size: 14px;
+    font-weight: 900;
+}
+
+/* دکمه افزودن به سبد — بالاتر از لینک نامرئی */
+.c .add {
+    position: relative;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 12px;
+    background: var(--kp-navy);
+    color: #FFFFFF;
+    border: 0;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.c .add:hover:not(:disabled) {
+    background: var(--kp-orange);
+    transform: scale(1.08);
+    box-shadow: 0 4px 12px rgba(255, 106, 26, 0.35);
+}
+
+.c .add:disabled {
+    background: #E5E7EC;
+    color: #A1A7B3;
+    cursor: not-allowed;
+}
+
+.c .add svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    fill: none;
+}
+
+/* ==========================================================
+   VIEW ALL BUTTON
+========================================================== */
+.view-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    background: var(--kp-navy);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 900;
+    text-decoration: none;
+    border: 1px solid var(--kp-navy);
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.view-all:hover {
+    background: var(--kp-orange);
+    border-color: var(--kp-orange);
+    transform: translateY(-2px);
+}
+
+.view-all svg {
+    width: 16px;
+    height: 16px;
+    stroke: currentColor;
+    fill: none;
+}
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+@media (max-width: 767px) {
+    .kp-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px 20px;
+        gap: 14px;
+    }
+
+    .kp-banner-text strong {
+        font-size: 16px;
+    }
+
+    .kp-banner-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        align-self: flex-end;
+    }
+
+    .kp-banner-icon svg {
+        width: 22px;
+        height: 22px;
+    }
+}
